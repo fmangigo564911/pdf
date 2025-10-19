@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Generate PDF — Environmental Science Answers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; padding: 24px; }
+    .box { max-width: 760px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 18px; }
+    h1 { font-size: 18px; margin: 0 0 6px 0; color: #0f766e; }
+    p { margin: 6px 0; color: #374151; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    .notice { font-size: 14px; color: #111827; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Your PDF is being generated…</h1>
+    <p class="notice">If the download doesn’t start automatically within a few seconds, click <a id="manual" href="#">this link</a>.</p>
+    <p>Filename: <code>Environmental_Science_Activity_Answers_French_Clarence_T_Mangigo.pdf</code></p>
+  </div>
+
+  <!-- jsPDF from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"
+          integrity="sha256-dgjW6bTwnvnlLnF1CkD0+8r0NSq8l6q5/9o3s5CpnIU=" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'letter' }); // 612 x 792 pt
+
+      const marginX = 56; // 0.78"
+      let y = 64;
+
+      function header() {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(12);
+        doc.text('Name: French Clarence T. Mangigo    |    Code: 4332', marginX, y);
+        y += 22;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text("LET'S CHECK - Activity No. 1", marginX, y);
+        y += 22;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        const intro = "Now that you have known the most essential terms in the study of environmental science, let us try to check your understanding of these terms. In the space provided, write the terms being asked in the following statements:";
+        wrapText(intro, 500);
+        y += 8;
+      }
+
+      function wrapText(text, maxWidth) {
+        const lines = doc.splitTextToSize(text, maxWidth);
+        lines.forEach(line => {
+          if (y > 760) newPage();
+          doc.text(line, marginX, y);
+          y += 14;
+        });
+      }
+
+      function newPage() {
+        doc.addPage();
+        y = 64;
+      }
+
+      header();
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+
+      const qa = [
+        ["It refers to the systematic study of our environment and our place in it.", "Environmental science"],
+        ["An interdisciplinary science integrating natural sciences, social sciences, and humanities in broad study of the world around us.", "Environmental studies"],
+        ["The circumstances or conditions that surround an organism or group of organisms, or the complex of social or cultural conditions that affect an individual or community.", "Environment"],
+        ["It is a movement created to protect animals and places from human developmental activities.", "Preservation (preservationist movement)"],
+        ["It is an international movement that aims to encourage social, economic, and environmental justice.", "Sustainable development (sustainability movement)"],
+        ["Refers to systems that receive inputs from surroundings and produce outputs that leave the system.", "Open system"],
+        ["It is a law which states that energy is degraded to lower-quality forms, or it dissipates and is lost, as it is used.", "Second law of thermodynamics"],
+        ["It consists of all the members of a species living in each area at the same time.", "Population"],
+        ["It is an inefficient energy chain.", "Food chain"],
+        ["It is a feeding relationship that usually weaves numerous organisms into large, complex, and dynamic networks.", "Food web"],
+      ];
+
+      qa.forEach((pair, idx) => {
+        const [q, a] = pair;
+        const qPrefix = (idx + 1) + ". ";
+        const qBlock = qPrefix + q + " Answer: " + a;
+        wrapText(qBlock, 500);
+        y += 4;
+      });
+
+      // Footer
+      y += 8;
+      const footer = "College of Arts and Sciences Education - 2nd Floor, DPT Building - Matina Campus, Davao City - Phone: (082) 300-5456 / 305-0647 Local 118";
+      doc.setDrawColor(220);
+      doc.line(marginX, y - 6, marginX + 500, y - 6);
+      wrapText(footer, 500);
+
+      const fileName = "Environmental_Science_Activity_Answers_French_Clarence_T_Mangigo.pdf";
+
+      // Auto-download
+      setTimeout(() => {
+        doc.save(fileName);
+      }, 100);
+
+      // Manual link
+      document.getElementById('manual').addEventListener('click', function (e) {
+        e.preventDefault();
+        doc.save(fileName);
+      });
+    })();
+  </script>
+</body>
+</html>
